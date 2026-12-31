@@ -1,6 +1,6 @@
 # Dear Me — Product requirements
 
-**Baseline:** 0.1 planning specification | 31 December 2026
+**Baseline:** Phase 2 requirements approved · 1 January 2027
 
 ## 1. Purpose and status
 
@@ -14,22 +14,24 @@ Dear Me helps users keep promises to themselves by turning schedules into action
 
 ### TASK — Tasks and scheduling (C)
 
-- TASK-01: Create, view, edit, complete and delete daily, weekly/custom recurring and single-date tasks, including a specific day and time.
-- TASK-02: Support planned start, estimated duration, deadline, priority and fixed/flexible classification. Also support untimed or deadline-only tasks without forcing an arbitrary start.
+- TASK-01: Create, view, edit, complete and delete daily, weekly/custom recurring and one-time tasks. One-time tasks may be scheduled, deadline-only or unscheduled.
+- TASK-02: Support planned start, deadline, priority and fixed/flexible classification. Task duration is optional in every flow. Never require a completion-method selection.
 - TASK-03: Show today's activities and upcoming dates in a unified schedule; prevent accidental overlaps and clearly indicate conflicts.
 - TASK-04: Track per-occurrence status: scheduled, due, in progress, paused, completed, skipped, overdue or rescheduled; recurring series and individual exceptions remain distinct.
 - TASK-05: Allow start, pause, resume, finish, snooze, reschedule, skip (optional reason), edit one recurrence or edit future recurrences. Preserve appropriate history without counting a rescheduled occurrence twice.
-- TASK-06 (P): Categories, notes, subtasks, search, filters, deadlines, weekly time targets and unscheduled inbox.
+- TASK-06 (P): Categories, notes, subtasks, search, filters, weekly time targets and an unscheduled inbox.
+- TASK-07: Provide a dedicated On Hold section for paused and unfinished work. Resume or reschedule the same occurrence without losing progress.
 
 **Acceptance:** Create a daily 7 AM task and a separate task for a particular date at 11 AM; both appear correctly on the relevant dates, persist after restart and allow independent completion; editing the single dated entry does not alter the daily series.
 
 ### PLAN — Adaptive timetable (C)
 
-- PLAN-01: Support multiple fixed blocks per day, weekday-specific recurring timetables, exams, travel, holidays, canceled/extra lectures and manual changes. Do not assume college is one continuous block.
+- PLAN-01: Repeat a weekly timetable with multiple college sessions and explicit breaks per day. Support weekday differences, exams, travel, holidays and canceled/extra lectures.
 - PLAN-02: Classify commitments as fixed, flexible or protected (sleep/meal/rest/travel). Respect availability, task duration, priority, due dates, user constraints and locked events.
 - PLAN-03: Detect free intervals, suggest suitable personal tasks and adjust when a class ends late or is canceled. Account for location/equipment requirements only if provided voluntarily; no automatic location tracking.
 - PLAN-04: Rescue a disrupted day by proposing remaining realistic work and distinguishing legitimate unavailability from delay. No scheduling over protected rest or missing a deadline silently; show unresolved tasks.
 - PLAN-05 (P): Day presets (college, holiday, exam, recovery), energy preference, weekly targets, minimum commitment and timetable image/PDF import with review.
+- PLAN-06: Apply a change to a particular day, the selected week or all future weeks. Show affected dates before saving. Preserve prior history and unrelated blocks.
 
 **Acceptance:** If lectures occupy 09:00–12:00 and 14:00–17:00, 12:00–14:00 is a potential opening after meal/rest preferences are applied. On a continuous 09:00–14:00 day no personal task may be inserted inside that block. Extending a class cannot silently move an exam or sleep; request confirmation for material changes.
 
@@ -52,9 +54,12 @@ Dear Me helps users keep promises to themselves by turning schedules into action
 ### CHAL — Discipline challenges (C)
 
 - CHAL-01: Create 30-day, 101-day or arbitrary positive custom-duration challenges; link recurring tasks or habits and personal reasons.
-- CHAL-02: Show day count, completion and consistency history; provide a clear end date and review.
+- CHAL-02: Show a compact GitHub-style green activity heatmap in light and dark modes. Report elapsed challenge days, completed days, partial completion and streaks separately. Include end date and review.
 - CHAL-03: Allow planned rest, exams, emergencies or legitimate exceptions without equating them to procrastination. Show how exceptions affect progress.
-- CHAL-04 (P): Suggested 7/75-day presets, weekly goals, minimum commitments, streaks, comeback mode and an optional transparent consistency score (formula not decided).
+- CHAL-04 (P): Suggested 7/75-day presets, weekly goals, minimum commitments, comeback mode and an optional transparent consistency score (formula not decided).
+- CHAL-05: Starting locks duration, existing commitments and targets. New commitments apply prospectively and cannot rewrite past progress. Users can discontinue a challenge and delete its data.
+
+**Acceptance:** Add a commitment mid-challenge and verify earlier cells and counts stay unchanged. Reject edits to locked terms, including through linked tasks. Verify discontinuation and deletion independently.
 
 ### VOICE — Personal companion and language (C)
 
@@ -73,7 +78,8 @@ Examples (fictional):
 
 - WIDGET-01: Provide native home-screen widget showing relevant current/upcoming tasks and a quick way to start or open them.
 - WIDGET-02: Keep the widget synchronized with task changes, show meaningful empty/unavailable states, and avoid revealing personal content unnecessarily.
-- WIDGET-03 (P): Multiple sizes, optional challenge countdown, progress, personal message, quick focus and configurable visibility. Refresh accuracy is subject to launcher/OS limits.
+- WIDGET-03 (P): Multiple sizes, quick focus and configurable visibility. Refresh accuracy is subject to launcher/OS limits.
+- WIDGET-04: Support current-task, daily-schedule, challenge, screen-time, next-alarm and personal-companion widgets.
 
 ### ALARM — Built-in clock and wake-up support (C)
 
@@ -104,11 +110,17 @@ Examples (fictional):
 
 Example greeting: “Hey, I'm busy right now. If it's important, please leave a message and I'll get back to you.”
 
+### DATA — User-controlled portability (C)
+
+- DATA-01: Provide manual password-protected encrypted backup and restore, independent of Android automatic backup. A failed or canceled restore must leave existing data intact.
+- DATA-02: Allow selective export. Preview the selection and destination and exclude unselected data.
+- DATA-03 (future): Optional account creation and cloud synchronization have no selected provider. Core functions remain offline-first and account-free.
+
 ## 3. Insights and interface
 
 - C: Show personal progress, task history, actual working time, challenge progress and phone use in useful dedicated views.
 - C: No statistics-heavy conventional dashboard as the default home screen; the owner rejected that concept.
-- P: Explore timeline-first, companion-first or current-task-first home; use separate insights for statistics or charts. Navigation, palette, typography, branding and screen layouts require approval.
+- C: Use Today, Plan, Alarm, Focus and More as defined in [UI_UX.md](UI_UX.md). Start with a temporary neutral theme. Detailed layouts and branding remain open.
 - P: Daily reflections, weekly summaries, procrastination patterns, comeback suggestions, personal voice reminders, future-self letters.
 - G/P: AI companion, conversational scheduling, calendar sync, desktop widget/sync, accountability partners and timetable scanning are future ideas. No automatic data sharing; approval and feasibility required.
 
@@ -124,4 +136,4 @@ Example greeting: “Hey, I'm busy right now. If it's important, please leave a 
 
 ## 5. Open decisions
 
-Approve actual UI screen designs; repeat-reminder cadence and cutoff; challenge scoring and exception rules; conflict-resolution UX; safe flashlight behavior; retention periods; database encryption model; backup/export choices; dependency versions; exact compile/target SDK; policy eligibility for alarms/foreground services/call screening; future AI/telephony provider feasibility. No advanced permissions or cloud services are pre-authorized.
+Approve actual UI screen designs; repeat-reminder cadence and cutoff; challenge scoring, partial-day, streak and exception rules; conflict-resolution UX; safe flashlight behavior; retention periods; database encryption model; backup format, export categories and restore conflict handling; dependency versions; exact compile/target SDK; policy eligibility for alarms/foreground services/call screening; future AI/telephony provider feasibility. No advanced permissions or cloud services are pre-authorized.

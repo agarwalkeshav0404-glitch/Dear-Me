@@ -25,7 +25,7 @@
 | Call messages | Gated; no collection in baseline | Consent, limited retention, access/deletion and provider review if feasible |
 | Diagnostics | Non-sensitive local metadata | No names, phone numbers, task text, audio, app history or tokens in logs |
 
-Draft retention policy: raw verification media not retained by default; usage and call/message histories should have configurable short retention appropriate to user needs. Exact durations and export/backup behavior require owner approval before release. Implement deletion of app-owned data and linked derived records; do not misrepresent deletion of carrier/system records outside app control.
+Draft retention policy: raw verification media not retained by default; usage and call/message histories should have configurable short retention appropriate to user needs. Exact durations and export categories and backup format require owner approval before release. Implement deletion of app-owned data and linked derived records; do not misrepresent deletion of carrier/system records outside app control.
 
 ## 3. Permission matrix (feature-gated)
 
@@ -48,12 +48,20 @@ Manifest uses minimum capabilities actually required by implemented features. A 
 ## 4. Storage and application security
 
 - Use app-private storage and Android sandboxing; determine threat model before storing sensitive information. Room is not encrypted by default. Use reviewed authenticated encryption for sensitive fields/files or database as appropriate, with keys protected via Android Keystore; never hardcode keys or devise custom cryptography.
-- Configure Android backup/data extraction rules explicitly. Exclude sensitive databases, recordings, keys and usage logs from automatic backup by default; design approved export/restore separately. Protect data in transit (TLS) only if a network feature is approved.
+- Preserve `android:allowBackup="false"` and all exclusions in `data_extraction_rules.xml` (cloud backup and device transfer) and `backup_rules.xml` (legacy). Manual backup must never relax these controls. Protect data in transit (TLS) only if a network feature is approved.
 - Optional biometric/app lock is a proposal, not a substitute for encryption or secure storage. Handle key invalidation/recovery and deletion clearly; avoid claiming security on compromised devices.
 - Minimize exported activities, services, receivers and providers. Where Android requires exposure, apply appropriate platform binding permissions, explicit intents and input validation. Use safe PendingIntent mutability/identity, validate occurrence IDs and reject stale actions.
 - Avoid cleartext transport for any approved network feature, WebView exposure, unchecked deserialization and unnecessary dynamic loading.
 - No personal data in logs, exceptions, notifications on lock screen by default or preview screenshots. Support redacted widget/task previews and optional user choice to reveal content. Treat imported files, caller transcripts and future AI output as untrusted.
 - Provide a privacy/settings page explaining access, reason, current status, how to revoke it, what is stored, and how to clear/export approved data. Exports require explicit action and clear destination/sensitivity warning.
+
+### Manual backup, restore and selective export
+
+- Require a deliberate user action and a user-chosen file. Explain scope, destination and sensitivity before writing. Export only selected categories, including checks for private fields in linked records. Avoid broad storage access.
+- Require password-protected encryption for backups. Review password-based key derivation and authenticated encryption before implementation. Never include device keys, retain passwords or log file contents. Avoid plaintext temporary copies.
+- Treat restore files as untrusted. Authenticate and validate size, schema, references and challenge history before applying changes. Preview conflicts and require confirmation. Wrong passwords, damage, cancellation or interrupted writes must leave local records intact.
+- Explain that deleting local data cannot erase independent copies. Keep challenge deletion available despite progress locks. Redact all six widgets by default and clear stale previews on deletion or access loss.
+- Optional accounts and cloud synchronization are future work. No provider is selected. This plan authorizes no network access, services, new permissions or dependencies.
 
 ## 5. Alarm and wellbeing safety
 

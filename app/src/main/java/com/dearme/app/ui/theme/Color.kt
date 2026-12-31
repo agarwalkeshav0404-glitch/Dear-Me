@@ -2,10 +2,10 @@ package com.dearme.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+internal val Ink = Color(0xFF202726)
+internal val Paper = Color(0xFFF8F9F6)
+internal val Mist = Color(0xFFE4EAE6)
+internal val Slate = Color(0xFF495551)
+internal val Night = Color(0xFF121615)
+internal val Graphite = Color(0xFF252C2A)
+internal val Silver = Color(0xFFC3CDC8)

@@ -10,17 +10,19 @@ Dear Me is intended to sound personal—not like a motivational speaker—and he
 
 ## Planned core features
 
-- Daily, recurring and one-time dated tasks with reminders and quick actions.
-- Adaptive scheduling around irregular college timetables, split lectures, travel, breaks, exams and changing commitments.
+- Recurring tasks and scheduled, deadline-only or unscheduled one-time tasks. Duration is optional throughout. No completion method is required. On Hold gathers paused and unfinished work.
+- Weekly college timetables with multiple sessions and breaks per day. Edit one day, a selected week or all future weeks.
 - Persistent, configurable follow-up reminders that stop when work starts or the user chooses another action.
-- Native Android home screen widget for current/upcoming tasks and quick start.
-- Custom-duration discipline challenges, including 30 and 101 days, with meaningful exception handling.
+- Current-task, daily-schedule, challenge, screen-time, next-alarm and personal-companion widgets.
+- Challenges lock duration, commitments and targets at start. Additions preserve history. Users can discontinue or delete data. A compact green heatmap accompanies separate elapsed, completed, partial and streak measures.
 - Focus sessions, progress history, reflections and personal goal reminders.
 - Built-in alarm clock with optional safe flashlight assistance, vibration, wake-up verification and bedtime support.
 - Opt-in screen time and per-app usage estimates, with local insights and configurable limits proposed.
 - Smart Call Assistant: desired focus-aware call handling, priority callers and message flow; full spoken call handling remains subject to Android/carrier feasibility and privacy approval.
 
-No statistics-heavy home dashboard has been approved. The interface will be designed screen by screen. Advanced AI, app restrictions, desktop sync and social features remain optional proposals.
+Phase 2 defines Today, Plan, Alarm, Focus and More. Today opens with a greeting, current task, Start work and daily schedule. Initial layouts use a temporary neutral theme while branding remains open. Advanced AI, app restrictions, desktop sync and social features remain proposals.
+
+Users will be able to create and restore password-protected encrypted backups manually or export selected data. Android automatic backup remains disabled. Core use stays offline-first. Optional accounts and cloud sync are future possibilities with no provider selected.
 
 ## Technology
 
@@ -69,6 +71,7 @@ Dear Me follows an offline-first, least-privilege design. Sensitive permissions 
 - [AGENTS.md](AGENTS.md): instructions for Codex and contributors.
 - [REQUIREMENTS.md](REQUIREMENTS.md): confirmed goals, proposals, acceptance criteria and limitations.
 - [ARCHITECTURE.md](ARCHITECTURE.md): proposed technical architecture.
+- [UI_UX.md](UI_UX.md) covers approved destinations, proposed screen layouts and widgets.
 - [ROADMAP.md](ROADMAP.md): milestones and development gates.
 - [SECURITY.md](SECURITY.md): Fry privacy and security requirements.
 

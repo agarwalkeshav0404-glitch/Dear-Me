@@ -1,6 +1,6 @@
 # Dear Me — Development roadmap
 
-**Planning baseline:** 31 December 2026. Milestones are outcome-based; no release date is committed. Status below reflects the conversation, not a fresh repository/build inspection.
+**Planning baseline:** 1 January 2027. Phase 2 requirements are approved. Implementation and device checks remain separate milestones. No release date is committed.
 
 ## Working method
 
@@ -20,7 +20,7 @@ Each phase ends with demonstrable acceptance criteria, appropriate automated tes
 
 ## Phase 1 — Foundation (current)
 
-- [ ] Place and review these six Markdown documents in repository root.
+- [ ] Review the seven root Markdown documents with the owner.
 - [ ] Inspect actual `:app` structure, Gradle versions, application ID, min/target/compile SDK and current tests read-only.
 - [ ] Confirm project conventions, privacy baseline, first milestones and architecture with owner.
 - [ ] Establish baseline build/test/lint results and record any blockers.
@@ -29,21 +29,21 @@ Each phase ends with demonstrable acceptance criteria, appropriate automated tes
 
 ## Phase 2 — UI/UX and navigation
 
-- [ ] Explore current-task/timeline/companion home concepts instead of rejected statistics dashboard.
-- [ ] Agree on visual identity, navigation, onboarding, permission education, accessibility and empty states.
+- [x] Document approved destinations and screen responsibilities in [UI_UX.md](UI_UX.md).
+- [ ] Review Today in a temporary neutral theme. Defer logo, typography and overall palette.
 - [ ] Design task editor, timetable, alarm, focus, challenge, personal purpose, digital wellbeing, insights/privacy screens; call settings later.
-- [ ] Implement approved minimal navigation and theme only after review.
+- [ ] Build Today, Plan, Alarm, Focus and More navigation with a synthetic Today preview. Label unfinished destinations clearly.
 
 **Gate:** Owner signs off on actual screen designs; no generic dashboard treated as approved. Core screens are reachable and accessible.
 
 ## Phase 3 — Task management and schedules
 
 - [ ] Introduce minimal persistence (Room and DataStore when needed), models and repositories.
-- [ ] Build task creation/editing, one-time dated tasks, daily/weekly/custom recurrence, duration/deadline, per-occurrence state and history.
-- [ ] Add timetable with multiple daily class blocks, recurring weekly schedule, fixed/flexible/protected commitments, manual exceptions, conflict detection.
+- [ ] Support scheduled, deadline-only and unscheduled one-time tasks, daily/weekly/custom recurrence, On Hold and occurrence history. Require neither duration nor a completion method.
+- [ ] Repeat weekly sessions and breaks. Support day, selected-week and all-future-weeks changes with conflict previews and fixed/flexible/protected commitments.
 - [ ] Build unified day/week view with user-controlled task actions.
 
-**Gate:** Create daily and dated tasks, edit just one occurrence, restart and verify persistence; split and continuous college schedules render correctly and conflicts are visible. Unit-test recurrence, DST/timezone, conflicts and migrations.
+**Gate:** Create daily and dated tasks, edit just one occurrence, restart and verify persistence; split and continuous college schedules render correctly and conflicts are visible. Unit-test recurrence, DST/timezone, conflicts and migrations. Test all three scopes across week boundaries, resume unfinished work without duplicates and save every task type without duration.
 
 ## Phase 4 — Built-in smart alarm
 
@@ -76,13 +76,14 @@ Each phase ends with demonstrable acceptance criteria, appropriate automated tes
 
 - [ ] Implement focus sessions (can be delivered earlier to support phase 5), pause/resume and tracked duration.
 - [ ] Add custom-duration challenges (including 30 and 101 days), linked tasks, progress and rest/exception rules.
-- [ ] Evaluate minimum commitment, streaks and reflection; approve any score formula before implementing.
+- [ ] Lock duration, existing commitments and targets on start. Test prospective additions, discontinuation and deletion.
+- [ ] Verify the compact GitHub-style green heatmap in both themes. Test elapsed days, completed days, partial completion and streaks independently. Review exception and scoring rules.
 
 **Gate:** Session timing reconciles across process recreation; a challenge counts correct dates and does not incorrectly penalize approved legitimate exceptions. No shame-based notifications.
 
 ## Phase 8 — Widget and insights
 
-- [ ] Add Android home screen widget for current/upcoming tasks and quick start.
+- [ ] Add current-task, daily-schedule, challenge, screen-time, next-alarm and personal-companion widgets.
 - [ ] Update widget on state changes, configure privacy visibility and handle launcher constraints.
 - [ ] Build separate usage/progress/working-hours/history insights, not a stats-heavy default home.
 - [ ] Evaluate weekly reflection, personal voice messages and Future Me letters.
@@ -100,6 +101,8 @@ Each phase ends with demonstrable acceptance criteria, appropriate automated tes
 
 ## Phase 10 — Release hardening
 
+- [ ] Implement manual password-protected encrypted backup/restore and selective export after format and privacy review. Test offline round trips, selection boundaries, wrong passwords, corrupt files and interrupted restores. Verify existing automatic backup and transfer exclusions remain intact.
+
 - [ ] Test API 33, Android 15 owner device and newer supported versions; cover alarm/notification permissions, battery modes, widget launchers and call-policy failures.
 - [ ] Run build, unit tests, lint, instrumentation, migration and accessibility checks.
 - [ ] Perform dependency/secret/manifest review, permission/data-flow audit, backup/export and delete verification. Validate signed release artifact and distribution requirements.
@@ -110,8 +113,8 @@ Each phase ends with demonstrable acceptance criteria, appropriate automated tes
 
 ## Post-baseline backlog (proposals)
 
-AI companion and conversational replanning, calendar integration, timetable image/PDF import, desktop sync/widget, accountability partner, advanced app restrictions, external telephony and automated voice summaries. Prioritize based on usefulness, privacy, feasibility and maintenance cost; do not add networking until approved.
+Optional account creation and cloud sync have no selected provider. AI companion and conversational replanning, calendar integration, timetable image/PDF import, desktop sync/widget, accountability partner, advanced app restrictions, external telephony and automated voice summaries. Prioritize based on usefulness, privacy, feasibility and maintenance cost; do not add networking until approved.
 
 ## Suggested first implementation task
 
-Once the owner accepts these documents, ask Codex for a read-only baseline verification and a small Phase 2 proposal. Do not ask it to build all features in one operation.
+Verify the baseline, then review a Today mockup with current-task and empty states. After approval, build only the navigation shell and Today with local sample state. Check Back, rotation, large text, screen reader labels and both themes. Defer persistence, permissions and platform services.

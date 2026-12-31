@@ -11,7 +11,7 @@ Dear Me is a personal discipline and accountability companion, not simply a task
 - Existing single `:app` module and generated starter project. The owner successfully ran it on an Android 15 phone.
 - Compile/target SDK 37 was previously reported, but verify the actual Gradle files, installed SDK and build compatibility before relying on it. Do not change SDKs or dependencies without explaining why and obtaining approval for major changes.
 - Existing Git/GitHub repository: `agarwalkeshav0404-glitch/Dear-Me`, branch `main`. Start fresh from that project; do not import or overwrite DAY-TRACK.
-- UI is not finalized. The owner rejected the previous statistics-heavy dashboard. Design screen by screen with approval; do not treat prior UI sketches or colors as final.
+- Follow [UI_UX.md](UI_UX.md) for Today, Plan, Alarm, Focus and More. Review layouts screen by screen. Start neutral. Branding remains open except for the challenge heatmap. Keep statistics off the home dashboard.
 
 Read [REQUIREMENTS.md](REQUIREMENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md) and [SECURITY.md](SECURITY.md). Confirmed requirements are product commitments, not assertions of existing implementation; proposals need review.
 
@@ -20,6 +20,7 @@ Read [REQUIREMENTS.md](REQUIREMENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), [RO
 When the owner says “fry”, perform and explain a privacy/security review of the work at hand. These requirements apply even when the keyword is not used.
 
 - Offline-first; no accounts, server, analytics, advertising, tracking or automatic data upload for core functions.
+- Preserve disabled Android backup and all cloud, device-transfer and legacy exclusions. Manual password-protected encrypted backup/restore and selective export require explicit user action. Accounts and cloud sync are future options with no provider selected.
 - Least privilege: ask permission only when a user enables the relevant feature. Explain purpose before the OS prompt; gracefully handle denial/revocation.
 - Minimize collection, retention and exposure. Keep sensitive data private by default. Use suitable storage encryption and Android Keystore for keys; never invent cryptography.
 - No secret recordings, hidden camera/microphone activation, reading personal messages or location collection without a separately approved need. Do not bypass Android protections or platform policies.
@@ -51,6 +52,9 @@ When the owner says “fry”, perform and explain a privacy/security review of 
 - Provide accessibility labels, readable text, adequate touch targets, dark/light support as approved and meaningful error states.
 
 ## 5. Product guardrails
+
+- Support weekly sessions and breaks with day, selected-week and all-future-weeks edits. Keep paused and unfinished work in On Hold. Allow scheduled, deadline-only and unscheduled one-time tasks. Never require task duration or completion-method selection.
+- Lock challenge duration, existing commitments and targets at start. Add commitments prospectively only. Preserve discontinuation and data deletion controls.
 
 - Fixed commitments and protected sleep, meals, rest and travel must not be silently overwritten. Only flexible tasks can be proposed for movement; respect user locks and deadlines.
 - Reminders repeat at a user-selected cadence until an appropriate action is taken; avoid duplicate reminders, unsafe interruptions and abusive messages. Provide snooze, reschedule, skip and stop controls.

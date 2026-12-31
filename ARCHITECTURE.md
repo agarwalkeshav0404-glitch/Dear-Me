@@ -89,13 +89,14 @@ Compose observes immutable state, emits events; business policies live outside U
 
 | Entity | Purpose / key fields (illustrative) |
 | --- | --- |
-| TaskSeries | ID, title, duration, recurrence, priority, fixed/flexible flag, time zone, constraints, purpose, archived |
-| TaskOccurrence | ID, series reference (optional), planned start/end, deadline, state, schedule revision, actual timestamps |
-| TimetableBlock | ID, recurrence/day, local start/end, exceptions, type fixed/protected |
+| TaskSeries | ID, title, optional duration, recurrence, priority, fixed/flexible flag, time zone, constraints, purpose, archived |
+| TaskOccurrence | ID, optional series, optional start/end, optional duration and deadline, state, schedule revision, actual timestamps |
+| TimetableBlock | Weekly session or break, weekday, local start/end, protection, effective dates, scoped exceptions |
 | OccurrenceHistory | Occurrence, event/state change, timestamp, optional skip reason |
 | FocusSession | Task occurrence, start/end, paused duration, state |
 | PersonalGoal | ID, label, user-provided reason, optional preferences |
-| Challenge | ID, start/end, linked tasks, rules, exceptions |
+| Challenge | ID, start, locked duration, lifecycle state, exceptions |
+| ChallengeCommitment | Snapshot of commitment and target, challenge ID, effective date, optional task link |
 | ChallengeDay | Challenge, local date, results, exception reason |
 | Alarm | ID, local time/date, recurrence, sound/torch/vibration options, verification settings |
 | AlarmOccurrence | ID, scheduled instant, state, snooze/follow-up counters, verification outcome |
@@ -108,13 +109,23 @@ Use foreign keys, relevant indexes, versioned schema and tested migrations. Avoi
 
 ### Time and recurrence
 
-Use java.time types: LocalDate/LocalTime plus ZoneId for user-intended schedules; Instant for actual timestamps; stable occurrence IDs and schedule revisions for deduplication. Explicitly handle midnight, time zones, DST, device clock changes, one-time/recurring exceptions, and edit-one/edit-future semantics. Use a monotonic elapsed clock for an active timer while possible and reconcile persisted sessions after reboot/process loss.
+Use java.time types: LocalDate/LocalTime plus ZoneId for user-intended schedules; Instant for actual timestamps; stable occurrence IDs and schedule revisions for deduplication. Explicitly handle midnight, time zones, DST, device clock changes, one-time/recurring exceptions, and day/week/future semantics. Use a monotonic elapsed clock for an active timer while possible and reconcile persisted sessions after reboot/process loss.
+
+Resolve a repeating weekly template with date exceptions for a single day or a bounded selected week. Version the template for all future weeks from the confirmed boundary. Preview overlapping exceptions before saving. Keep past occurrences stable.
+
+Derive On Hold from paused and unfinished occurrences. Resume by ID. Allow missing start and deadline together. Keep task duration nullable throughout, with no required completion method. Track actual focus time independently.
+
+Snapshot commitments and targets on challenge start. Enforce locks in domain writes even if linked tasks change. Append new locked commitments with prospective effective dates. Compute elapsed days from dates and completed days, partial results and streaks separately from daily records. Preserve discontinuation and deletion as explicit operations.
+
+### Data portability
+
+Separate user-initiated encrypted backup/restore from selective export and Android backup. Read a consistent local snapshot. Filter exports by explicit selection. Validate password-protected archives in isolation, then apply confirmed changes atomically and reconcile reminders and widgets. Follow [SECURITY.md](SECURITY.md). Optional accounts and cloud sync are future work without a chosen provider.
 
 ## 5. Scheduling and accountability
 
 1. Expand relevant fixed, protected and flexible commitments over a bounded planning horizon.
 2. Find free intervals by subtracting occupied intervals; account for rest, travel and user constraints.
-3. Place flexible work by priority/deadline/duration and optionally preferred windows; surface conflicts and unscheduled tasks.
+3. Place flexible work by priority/deadline/duration and optionally preferred windows; surface conflicts and unscheduled tasks. When duration is unknown, show the task without assuming it fits or assigning a default length.
 4. Preview changes, obtain confirmation for substantive movement, apply atomically, increment schedule revisions.
 5. Reconcile platform schedules; cancel stale pending actions. Record state transition and update widget.
 
@@ -136,7 +147,7 @@ Reconcile on app launch and appropriate OS broadcasts for reboot, time/timezone 
 
 ## 8. UI strategy
 
-Do not implement the rejected dashboard. Propose screen-by-screen sketches for onboarding, today/current task, schedule/timetable, create/edit task, alarm, focus, challenges, phone use, personal purpose, settings/privacy, optional insights and gated call settings. Navigation and visual identity are open. Use stateful empty/error/permission-denied screens and accessible actions. Do not store personal information in UI previews.
+Use [UI_UX.md](UI_UX.md) for the Today, Plan, Alarm, Focus and More destinations. Share schedule state between Today, Plan and widget snapshots. Begin with a temporary neutral theme and synthetic previews. Model empty, error, denied and unavailable states explicitly. Keep privileged operations outside composition.
 
 ## 9. Security and tests
 
